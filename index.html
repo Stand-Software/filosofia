@@ -6,7 +6,7 @@
     <title>💻Game Hacking</title>
     <style>
         /* Importando a fonte Montserrat do Google Fonts */
-        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap');
 
         /* Variáveis de cores para facilitar a manutenção */
         :root {
@@ -39,6 +39,28 @@
             padding: 20px;
         }
 
+        /* Estilo da barra de rolagem para navegadores baseados em Webkit (Chrome, Safari) */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background-color: var(--border-color);
+            border-radius: 10px;
+            border: 2px solid var(--bg-color);
+        }
+
+        /* Estilo para a barra de rolagem do Firefox */
+        html {
+            scrollbar-color: var(--border-color) var(--bg-color);
+            scrollbar-width: thin;
+        }
+
         .container {
             display: flex;
             width: 90%;
@@ -61,6 +83,7 @@
             flex-direction: column;
             gap: 15px;
             overflow-y: auto;
+            box-shadow: 5px 0 15px rgba(0, 0, 0, 0.2);
         }
 
         .sidebar-header {
@@ -94,12 +117,13 @@
             padding: 10px 12px;
             border-radius: 5px;
             cursor: pointer;
-            transition: background-color 0.2s;
+            transition: background-color 0.2s, transform 0.2s; /* Adicionado transform na transição */
             width: 100%;
         }
         
         .sidebar-item:hover, .sidebar-item.active {
             background-color: var(--main-panel-bg);
+            transform: scale(1.02); /* Novo: Aumenta o item em 2% */
         }
 
         .sidebar-item span {
@@ -130,16 +154,18 @@
         
         .main-content-header h2 {
             font-size: 1.8rem;
-            font-weight: 700;
+            font-weight: 800; /* Aumentado o peso da fonte */
             color: var(--main-red);
         }
         
+        /* Design da caixinha de "status" */
         .main-content-header .status {
-            background-color: var(--main-blue);
-            color: var(--text-color);
-            padding: 5px 10px;
-            border-radius: 5px;
-            font-size: 0.8rem;
+            background-color: rgba(0, 204, 255, 0.15);
+            color: var(--main-blue);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem; /* Ajustado o tamanho da fonte */
+            font-weight: 400; /* Ajustado o peso da fonte */
         }
         
         .content-panel {
@@ -150,6 +176,7 @@
             line-height: 1.6;
             flex-grow: 1;
             overflow-y: auto;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); /* Sombra no painel */
         }
         
         /* Estilos dos textos dentro do painel de conteúdo */
@@ -183,21 +210,50 @@
             width: 1em;
             margin-left: -1em;
         }
-
-        .media-container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+        
+        /* --- CSS da Seção de Demonstração --- */
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 20px;
             padding-top: 20px;
         }
 
-        .media-container img,
-        .media-container video {
-            max-width: 100%;
-            height: auto;
+        .media-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: var(--main-panel-bg);
             border-radius: 8px;
+            overflow: hidden;
             border: 1px solid var(--border-color);
+            transition: transform 0.2s;
+        }
+
+        .media-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .media-item img,
+        .media-item video {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            border: none;
+        }
+
+        .media-item p {
+            font-size: 0.9rem;
+            color: var(--text-color);
+            text-align: center;
+            padding: 10px;
+            margin: 0;
+            background-color: var(--main-panel-bg);
+            width: 100%;
+            min-height: 48px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
     </style>
 </head>
@@ -232,11 +288,11 @@
         <div class="main-content">
             <div class="main-content-header">
                 <h2 id="main-title">Introdução</h2>
-                <span class="status">Criado Por: Ricardo, Danillo, Luiz Fernando e Enzo</span>
+                <span class="status">Desenvolvido por: Ricardo, Danillo, Luiz Fernando e Enzo</span>
             </div>
             
             <div class="content-panel" id="panel-content">
-                </div>
+            </div>
         </div>
     </div>
 
@@ -252,29 +308,31 @@
                     title: '📚 Introdução',
                     html: `
                         <h3>O Jogo e suas Regras</h3>
-                        <p>Imagine que todo jogo é como um mundo com suas próprias leis. Os criadores definem essas leis: a sua vida, a sua pontuação, a velocidade do seu personagem. A "lógica por trás do jogo" é a forma de entender e, em alguns casos, questionar essas regras.</p>
+                        <p>Imagine que todo jogo é como um universo particular, com suas próprias leis da física, sua economia e seus limites. Os criadores, como arquitetos desse mundo digital, definem todas essas regras: a quantidade de vida que você tem, a pontuação necessária para passar de nível, a velocidade do seu personagem e até a força com que ele pula. A "lógica por trás do jogo" é a forma como o computador interpreta e aplica essas regras. Entender essa lógica é o primeiro passo para qualquer tipo de análise ou, no nosso caso, para a modificação.</p>
+                        <p>Nesse contexto, o game hacking não é apenas sobre quebrar o jogo, mas sobre entender a sua arquitetura fundamental. É uma forma de engenharia reversa, onde desvendamos os mecanismos internos para ver como eles funcionam. É como desmontar um relógio para entender cada engrenagem.</p>
                         <h3>O Que Vamos Ver?</h3>
-                        <p>Nesta apresentação, vamos entender como essa lógica funciona de forma muito simples e, no final, fazer uma reflexão filosófica sobre o tema. O que acontece quando podemos mudar as regras? Essa é a grande questão!</p>
+                        <p>Nesta apresentação, vamos mergulhar de forma simples e didática nesse universo. Não vamos ensinar a trapacear, mas sim a entender como um jogo funciona. Vamos começar entendendo onde o jogo guarda suas informações, como a nossa vida ou pontuação. Depois, vamos explorar a lógica por trás de algumas modificações comuns. E, para finalizar, faremos uma reflexão filosófica muito interessante sobre o que significa seguir e, talvez, quebrar as regras em um sistema. A grande questão é: o que acontece quando a liberdade de reescrever as regras se sobrepõe à intenção original do criador?</p>
                     `
                 },
                 memoria_simples: {
                     title: '🧠 A Memória do Jogo',
                     html: `
                         <h3>A Memória do Computador</h3>
-                        <p>Para funcionar, o jogo guarda todas as suas informações em uma memória temporária do computador. Nela ficam valores como a sua quantidade de vida (por exemplo, 100), o seu número de moedas, ou a posição do seu personagem no mapa.</p>
+                        <p>Para um jogo funcionar em tempo real, o computador utiliza uma memória temporária, conhecida como RAM (Memória de Acesso Aleatório). É nessa memória que todas as informações dinâmicas do jogo são armazenadas. Pense nisso como uma mesa de trabalho: o jogo coloca ali os dados que precisa usar imediatamente, como a sua quantidade de vida (por exemplo, o valor "100"), o número de moedas que você coletou, a posição exata do seu personagem no mapa, e o estado atual de todos os inimigos. Cada uma dessas informações é um valor guardado em um endereço específico da memória.</p>
+                        <p>O que chamamos de "game hacking" ou "cheating" em um nível básico é, na verdade, a arte de encontrar e manipular esses valores. Ferramentas específicas nos permitem escanear a memória do computador, buscando um valor conhecido. Se a sua vida é 100, procuramos por esse número. Se ela muda para 99, procuramos novamente para refinar a busca, até que encontremos o endereço exato onde a vida do seu personagem está armazenada. É como procurar uma agulha em um palheiro, mas com a ajuda de um ímã.</p>
                         <h3>Como Modificar o Jogo</h3>
-                        <p>A "lógica da modificação" funciona encontrando o local exato na memória onde essa informação está guardada. Por exemplo, se a sua vida é 100, é possível encontrar o número "100" na memória e, de forma direta, mudar esse valor para "9999", fazendo com que o jogo entenda que sua vida é muito maior do que realmente é.</p>
+                        <p>Uma vez que encontramos o endereço de memória correto, o próximo passo é simples: podemos alterar o valor contido ali. Por exemplo, se a sua vida estava em "100" e encontramos o local exato onde esse número está, podemos mudar esse valor para "9999" ou qualquer outro número. O jogo, ao ler essa informação da memória, entenderá que a sua vida é agora muito maior do que era, tornando você praticamente invencível. Essa lógica se aplica a quase tudo: munição infinita, pontuações altíssimas, ou qualquer outra variável que o jogo armazene na memória. Essa é a base de muitos cheats e trainers de jogos.</p>
                     `
                 },
                 metodos_simples: {
                     title: '🕹️ A Lógica da Modificação',
                     html: `
                         <h3>Exemplos de Modificações</h3>
-                        <p>Com essa técnica de modificar os valores da memória, é possível criar diversas alterações. Não vamos mostrar como fazer, mas vamos entender a lógica por trás delas:</p>
+                        <p>A partir do princípio de encontrar e modificar valores na memória, é possível criar uma vasta gama de alterações no jogo. O que vou apresentar aqui é a lógica por trás de algumas delas. Não vamos nos aprofundar na implementação, mas vamos entender o conceito que as torna possíveis:</p>
                         <ul>
-                            <li>**Modificar a Visibilidade:** Mudar os valores que controlam o que é visível para o seu personagem, permitindo ver através das paredes.</li>
-                            <li>**Modificar a Mira:** Mudar o valor da sua mira para que ela se ajuste automaticamente ao seu alvo.</li>
-                            <li>**Modificar a Física:** Mudar valores como gravidade ou velocidade para permitir que seu personagem voe ou se mova mais rápido.</li>
+                            <li>Modificar a Visibilidade (Wallhack): A lógica do jogo guarda informações sobre a posição de todos os objetos e personagens, incluindo os inimigos. Um wallhack funciona manipulando os valores que controlam como a "câmera" do jogo renderiza o ambiente. Em vez de esconder os inimigos que estão atrás das paredes, a modificação força o jogo a mostrar a localização deles o tempo todo. Em alguns casos, pode ser ainda mais complexo, alterando a forma como a luz e as sombras são calculadas para que os modelos dos personagens fiquem sempre visíveis, independentemente dos obstáculos.</li>
+                            <li>Modificar a Mira (Aimbot): A mira automática, ou Aimbot, é um dos cheats mais conhecidos. O jogo constantemente monitora a sua mira e a posição de todos os alvos. Um Aimbot é um script que encontra o endereço de memória da posição do inimigo mais próximo e, em tempo real, altera a posição da sua mira para que ela esteja sempre alinhada a ele. É uma automação do processo de mira, que ocorre em milissegundos, garantindo uma precisão impossível de ser alcançada por um jogador humano.</li>
+                            <li>Modificar a Física (Flyhack/Speedhack): A física dos jogos é controlada por variáveis como gravidade, atrito e velocidade. Um Flyhack, por exemplo, funciona encontrando o valor que representa a "gravidade" e alterando-o para zero, permitindo que o personagem "flutue". Um Speedhack encontra o valor da velocidade do seu personagem e o multiplica por um fator, como 2x ou 3x, fazendo com que ele se mova muito mais rápido. Essas modificações demonstram o poder de intervir nas leis mais fundamentais do universo do jogo.</li>
                         </ul>
                     `
                 },
@@ -282,20 +340,30 @@
                     title: '⚖️ Relação com a Filosofia',
                     html: `
                         <h3>As Regras e a Liberdade</h3>
-                        <p>A filosofia nos faz questionar: a liberdade só existe dentro das regras de um sistema, ou a verdadeira liberdade é a capacidade de reescrevê-las? Quando você modifica um jogo, você está questionando a autoridade do criador e a sua própria submissão às regras.</p>
+                        <p>A modificação de jogos nos leva a questionar conceitos filosóficos muito profundos. A filosofia nos pergunta: o que é a liberdade? A liberdade só existe quando nos submetemos às regras de um sistema, aceitando seus limites para que todos possam coexistir de forma justa? Ou a verdadeira liberdade é a capacidade de questionar e, se necessário, reescrever as próprias regras que nos limitam? Quando um programador modifica um jogo, ele está fazendo exatamente isso: ele está exercendo uma forma extrema de liberdade, questionando a autoridade do criador e a sua própria submissão a um conjunto de regras predefinidas.</p>
+                        <p>É um conflito entre o determinismo do código (o jogo só faz o que foi programado para fazer) e o livre-arbítrio de quem o executa (a capacidade de modificar esse código). Essa discussão transcende o universo dos jogos e se aplica a sistemas maiores na sociedade, onde as regras existem para manter a ordem, mas são constantemente questionadas por aqueles que buscam uma maior liberdade ou um sistema diferente.</p>
                         <h3>A Ética da Intervenção</h3>
-                        <p>Em jogos com outras pessoas, essa prática levanta uma questão ética. O que é justo? As regras existem para garantir uma experiência igual para todos, e modificá-las quebra o "contrato" de honestidade entre os jogadores. É por isso que existem anti-cheats, para proteger a integridade do jogo e a experiência da comunidade.</p>
+                        <p>A questão da ética surge, especialmente em jogos multiplayer. Nesses ambientes, as regras existem para garantir uma experiência de jogo equilibrada e justa para todos. Quando alguém usa um cheat, ele quebra o "contrato social" invisível que existe entre os jogadores. É como se, em um jogo de futebol, um dos times entrasse com um jogador a mais. A trapaça compromete a integridade do jogo e a confiança da comunidade. É por isso que as empresas de jogos investem pesadamente em sistemas anti-cheat. Esses sistemas são uma forma de proteger a experiência da maioria, garantindo que o universo do jogo continue a ser um ambiente justo para todos os que aceitaram suas regras. No final, a modificação de um jogo não é apenas uma questão técnica, mas uma reflexão sobre honestidade, liberdade e o papel das regras em um sistema.</p>
                     `
                 },
                 demonstracao: {
                     title: '🎬 Demonstração',
                     html: `
                         <h3>Exemplos Visuais</h3>
-                        <p>Para ilustrar a lógica que explicamos, aqui estão alguns exemplos de como a modificação de jogos pode parecer na prática.</p>
-                        <div class="media-container">
-                            <img src="https://cosmocheats.com/Gifs/FivemAimbot.gif" alt="Demonstração de Aimbot">
-                            <img src="https://cosmocheats.com/SEOImages/Fivem2.webp" alt="Demonstração em jogo 1">
-                            <img src="https://cosmocheats.com/SEOImages/Fivem1.webp" alt="Demonstração em jogo 2">
+                        <p>Para ilustrar a lógica que explicamos e mostrar o impacto visual que essas modificações podem ter, aqui estão alguns exemplos de como o "game hacking" se manifesta na prática. Lembre-se que o objetivo aqui é apenas demonstrar o conceito visualmente, sem encorajar a prática em ambientes competitivos.</p>
+                        <div class="media-grid">
+                            <div class="media-item">
+                                <img src="https://cosmocheats.com/Gifs/FivemAimbot.gif" alt="Demonstração de Aimbot">
+                                <p>🎯 Aimbot - A mira se ajusta automaticamente ao alvo, garantindo acertos perfeitos de forma instantânea. Este é um dos cheats mais impactantes em jogos de tiro.</p>
+                            </div>
+                            <div class="media-item">
+                                <img src="https://cosmocheats.com/SEOImages/Fivem2.webp" alt="Visão de parede (Wallhack)">
+                                <p>👁️ Wallhack - Permite que o jogador veja a posição dos inimigos através de paredes e outros objetos sólidos, eliminando o elemento surpresa e a necessidade de estratégia de posicionamento.</p>
+                            </div>
+                            <div class="media-item">
+                                <img src="https://cosmocheats.com/SEOImages/Fivem1.webp" alt="Velocidade e física modificada">
+                                <p>👁️ Wallhack - Permite que o jogador veja a posição dos inimigos através de paredes e outros objetos sólidos, eliminando o elemento surpresa e a necessidade de estratégia de posicionamento.</p>
+                            </div>
                         </div>
                     `
                 }
