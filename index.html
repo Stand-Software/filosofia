@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💻Game Hacking</title>
+    <style>
+        /* Importando a fonte Montserrat do Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+
+        /* Variáveis de cores para facilitar a manutenção */
+        :root {
+            --bg-color: #1a1a2e;
+            --main-panel-bg: #212136;
+            --sidebar-bg: #111122;
+            --text-color: #e0e0f0;
+            --main-red: #ff3366;
+            --main-blue: #00ccff;
+            --main-green: #33ff99;
+            --main-yellow: #ffcc00;
+            --border-color: #333355;
+            --font-main: 'Montserrat', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-main);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            display: flex;
+            width: 90%;
+            max-width: 1500px;
+            height: 90vh;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--border-color);
+        }
+
+        /* ----- Sidebar (Painel Esquerdo) ----- */
+        .sidebar {
+            width: 350px;
+            flex-shrink: 0;
+            background-color: var(--sidebar-bg);
+            padding: 20px 10px;
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            text-align: center;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--main-red);
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 10px;
+        }
+
+        .sidebar-section {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .sidebar-section h4 {
+            font-size: 0.9rem;
+            color: var(--text-color);
+            opacity: 0.7;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 5px 10px;
+        }
+
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            width: 100%;
+        }
+        
+        .sidebar-item:hover, .sidebar-item.active {
+            background-color: var(--main-panel-bg);
+        }
+
+        .sidebar-item span {
+            font-size: 0.95rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* ----- Main Content (Painel Direito) ----- */
+        .main-content {
+            flex-grow: 1;
+            background-color: var(--main-panel-bg);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            overflow-y: hidden;
+        }
+
+        .main-content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .main-content-header h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--main-red);
+        }
+        
+        .main-content-header .status {
+            background-color: var(--main-blue);
+            color: var(--text-color);
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+        }
+        
+        .content-panel {
+            background-color: var(--sidebar-bg);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            line-height: 1.6;
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+        
+        /* Estilos dos textos dentro do painel de conteúdo */
+        .content-panel h3 {
+            font-size: 1.5rem;
+            color: var(--main-yellow);
+            margin-bottom: 10px;
+        }
+        
+        .content-panel p {
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+        
+        .content-panel ul {
+            list-style: none;
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .content-panel li {
+            position: relative;
+            margin-bottom: 5px;
+        }
+        
+        .content-panel li::before {
+            content: "•";
+            color: var(--main-red);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+
+        .media-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            padding-top: 20px;
+        }
+
+        .media-container img,
+        .media-container video {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                💻 Game Hacking
+            </div>
+
+            <div class="sidebar-section">
+                <h4>CATEGORIAS</h4>
+                <div class="sidebar-item active" data-content="introducao_simples">
+                    <span>📚 Introdução</span>
+                </div>
+                <div class="sidebar-item" data-content="memoria_simples">
+                    <span>🧠 A Memória do Jogo</span>
+                </div>
+                <div class="sidebar-item" data-content="metodos_simples">
+                    <span>🕹️ A Lógica da Modificação</span>
+                </div>
+                <div class="sidebar-item" data-content="relacao_filosofia">
+                    <span>⚖️ Relação com a Filosofia</span>
+                </div>
+                <div class="sidebar-item" data-content="demonstracao">
+                    <span>🎬 Demonstração</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="main-content-header">
+                <h2 id="main-title">Introdução</h2>
+                <span class="status">Criado Por: Ricardo, Danillo, Luiz Fernando e Enzo</span>
+            </div>
+            
+            <div class="content-panel" id="panel-content">
+                </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sidebarItems = document.querySelectorAll('.sidebar-item');
+            const mainTitle = document.getElementById('main-title');
+            const panelContent = document.getElementById('panel-content');
+
+            // Mapeamento dos conteúdos para cada item da sidebar
+            const sections = {
+                introducao_simples: {
+                    title: '📚 Introdução',
+                    html: `
+                        <h3>O Jogo e suas Regras</h3>
+                        <p>Imagine que todo jogo é como um mundo com suas próprias leis. Os criadores definem essas leis: a sua vida, a sua pontuação, a velocidade do seu personagem. A "lógica por trás do jogo" é a forma de entender e, em alguns casos, questionar essas regras.</p>
+                        <h3>O Que Vamos Ver?</h3>
+                        <p>Nesta apresentação, vamos entender como essa lógica funciona de forma muito simples e, no final, fazer uma reflexão filosófica sobre o tema. O que acontece quando podemos mudar as regras? Essa é a grande questão!</p>
+                    `
+                },
+                memoria_simples: {
+                    title: '🧠 A Memória do Jogo',
+                    html: `
+                        <h3>A Memória do Computador</h3>
+                        <p>Para funcionar, o jogo guarda todas as suas informações em uma memória temporária do computador. Nela ficam valores como a sua quantidade de vida (por exemplo, 100), o seu número de moedas, ou a posição do seu personagem no mapa.</p>
+                        <h3>Como Modificar o Jogo</h3>
+                        <p>A "lógica da modificação" funciona encontrando o local exato na memória onde essa informação está guardada. Por exemplo, se a sua vida é 100, é possível encontrar o número "100" na memória e, de forma direta, mudar esse valor para "9999", fazendo com que o jogo entenda que sua vida é muito maior do que realmente é.</p>
+                    `
+                },
+                metodos_simples: {
+                    title: '🕹️ A Lógica da Modificação',
+                    html: `
+                        <h3>Exemplos de Modificações</h3>
+                        <p>Com essa técnica de modificar os valores da memória, é possível criar diversas alterações. Não vamos mostrar como fazer, mas vamos entender a lógica por trás delas:</p>
+                        <ul>
+                            <li>**Modificar a Visibilidade:** Mudar os valores que controlam o que é visível para o seu personagem, permitindo ver através das paredes.</li>
+                            <li>**Modificar a Mira:** Mudar o valor da sua mira para que ela se ajuste automaticamente ao seu alvo.</li>
+                            <li>**Modificar a Física:** Mudar valores como gravidade ou velocidade para permitir que seu personagem voe ou se mova mais rápido.</li>
+                        </ul>
+                    `
+                },
+                relacao_filosofia: {
+                    title: '⚖️ Relação com a Filosofia',
+                    html: `
+                        <h3>As Regras e a Liberdade</h3>
+                        <p>A filosofia nos faz questionar: a liberdade só existe dentro das regras de um sistema, ou a verdadeira liberdade é a capacidade de reescrevê-las? Quando você modifica um jogo, você está questionando a autoridade do criador e a sua própria submissão às regras.</p>
+                        <h3>A Ética da Intervenção</h3>
+                        <p>Em jogos com outras pessoas, essa prática levanta uma questão ética. O que é justo? As regras existem para garantir uma experiência igual para todos, e modificá-las quebra o "contrato" de honestidade entre os jogadores. É por isso que existem anti-cheats, para proteger a integridade do jogo e a experiência da comunidade.</p>
+                    `
+                },
+                demonstracao: {
+                    title: '🎬 Demonstração',
+                    html: `
+                        <h3>Exemplos Visuais</h3>
+                        <p>Para ilustrar a lógica que explicamos, aqui estão alguns exemplos de como a modificação de jogos pode parecer na prática.</p>
+                        <div class="media-container">
+                            <img src="https://cosmocheats.com/Gifs/FivemAimbot.gif" alt="Demonstração de Aimbot">
+                            <img src="https://cosmocheats.com/SEOImages/Fivem2.webp" alt="Demonstração em jogo 1">
+                            <img src="https://cosmocheats.com/SEOImages/Fivem1.webp" alt="Demonstração em jogo 2">
+                        </div>
+                    `
+                }
+            };
+
+            function loadContent(sectionName) {
+                const section = sections[sectionName];
+                if (section) {
+                    mainTitle.innerHTML = section.title;
+                    panelContent.innerHTML = section.html;
+                }
+            }
+
+            sidebarItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    sidebarItems.forEach(i => i.classList.remove('active'));
+                    item.classList.add('active');
+                    
+                    const contentToLoad = item.dataset.content;
+                    loadContent(contentToLoad);
+                });
+            });
+
+            // Carregar o conteúdo inicial
+            loadContent('introducao_simples');
+        });
+    </script>
+</body>
+</html>
